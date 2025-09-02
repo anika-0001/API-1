@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Cat Fact🐾</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: #ae8696;
+      margin: 0;
+    }
+    h1 {
+      color: #120711;
+    }
+    #fact {
+      background: #a78787;
+      padding: 20px;
+      margin: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      max-width: 400px;
+      text-align: center;
+    }
+    #cat-image {
+      max-width: 300px;
+      max-height: 300px;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      margin: 10px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #3f1121;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #5c1a35;
+    }
+  </style>
+</head>
+<body>
+  <h1>Cat Fact 🐱</h1>
+  <img id="cat-image" src="" alt="Random Cat">
+  <div id="fact">Loading...</div>
+  <button onclick="getCatFact()">Get Another Fact</button>
+
+  <script>
+    async function getCatFact() {
+      try {
+       
+        const response = await fetch('https://catfact.ninja/fact');
+        const data = await response.json();
+        document.getElementById('fact').textContent = data.fact;
+
+        
+        const randomSeed = Math.floor(Math.random() * 1000);
+        const catImageUrl = `https://cataas.com/cat?width=300&height=300&v=${randomSeed}`;
+        document.getElementById('cat-image').src = catImageUrl;
+      } catch (error) {
+        document.getElementById('fact').textContent = "Oops! Couldn't fetch a cat fact.";
+      }
+    }
+
+   
+    getCatFact();
+  </script>
+</body>
+</html>
